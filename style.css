@@ -1,0 +1,164 @@
+:root {
+  --bg: #faf9fc;              /* fundo suave */
+  --bg-accent: #f3f0ff;       /* lavanda bem clara */
+  --panel: #ffffff;
+  --line: #e8e7ef;
+  --accent: #6d28d9;          /* roxo mais escuro para realces */
+  --accent-soft: #8b5cf6;     /* roxo principal */
+  --accent-hover: #a78bfa;    /* hover do botão */
+  --text: #231942;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 10% 0%, var(--bg-accent), var(--bg)) fixed;
+  color: var(--text);
+  margin: 0;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.8);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.topbar h1 { margin: 0 0 10px; color: var(--accent); font-size: 20px; }
+
+.controls {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+button, select {
+  background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 12px; cursor: pointer;
+}
+button:hover { background: #f6f5ff; }
+.inline { color: var(--muted); }
+
+/* Botão flutuante de Pendências (fixo sempre visível) */
+.floating-pending {
+  position: fixed; right: 16px; top: 12px; z-index: 50;
+  border: none;
+  background: var(--accent-soft); color: #fff; font-weight: 600;
+  padding: 10px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(139,92,246,.35);
+}
+.floating-pending:hover { background: var(--accent-hover); }
+
+#app {
+  display: grid; grid-template-columns: 1fr 360px; gap: 16px; padding: 16px; max-width: 1160px; margin: 0 auto;
+}
+@media (max-width: 900px){ #app{ grid-template-columns: 1fr; } }
+
+#calendar, #tasks {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+
+#monthTitle { margin: 4px 0 10px; text-transform: capitalize; }
+
+.weekday {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px;
+}
+.weekday > div { text-align: center; font-size: 12px; color: var(--muted); }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.cell {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 90px;
+  padding: 8px;
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  transition: transform .06s ease, background .2s ease;
+}
+.cell:hover { background: #faf7ff; transform: translateY(-1px); }
+.cell.selected { border-color: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-soft); }
+
+.hint {
+  position: absolute; left: 8px; right: 8px; bottom: 6px;
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; }
+
+/* Marcação de dias com CONTROLAR */
+.cell.controlar {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px rgba(109,40,217,.25);
+}
+.chip {
+  display:inline-block; padding:2px 6px; border-radius:999px;
+  border:1px solid var(--line); font-size:11px; color:#1f133a; background:#ece8ff;
+}
+
+#tasks h3 { margin: 0 0 10px; }
+
+.task {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff;
+}
+.task label { cursor: pointer; flex: 1; }
+.task small { color: var(--muted); display: block; }
+.task.done label .t {
+  color: #b91c1c;     /* vermelho */
+  font-weight: 700;   /* negrito */
+}
+
+/* ---------- Modal de Pendências ---------- */
+.modal.hidden { display: none; }
+.modal { position: fixed; inset: 0; z-index: 60; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(35,25,66,.35);
+  backdrop-filter: blur(2px);
+}
+.modal-card {
+  position: relative; margin: 6vh auto 0;
+  width: min(920px, 95vw);
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+  max-height: 85vh; overflow: hidden;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); background: #f8f6ff;
+}
+.modal-controls {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line);
+}
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.rangeBtn { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.rangeBtn:hover { background: #f6f5ff; }
+.pending-list { padding: 12px 16px; max-height: 60vh; overflow: auto; }
+
+/* item de pendência */
+.pItem {
+  display: grid; grid-template-columns: 90px 1fr auto; gap: 10px;
+  align-items: start; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px; margin-bottom: 8px; background: #fff;
+}
+.pAge {
+  font-weight: 700; padding: 4px 8px; border-radius: 999px; display: inline-block; text-align: center;
+}
+.pAge.ok { background: #eef2ff; color: #1e3a8a; }      /* 0–6 dias */
+.pAge.warn { background: #fff7ed; color: #9a3412; }    /* 7–13 dias */
+.pAge.danger { background: #fee2e2; color: #991b1b; }  /* 14+ dias */
+.pMeta { color: var(--muted); font-size: 12px; }
+.pTitle { font-weight: 600; }
+.pGo { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.pGo:hover { background: #f6f5ff; }
+
+@media (max-width: 900px) {
+  #app { grid-template-columns: 1fr; }
+}

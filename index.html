@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel de Rotinas</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Botão flutuante de Pendências (fixo no topo) -->
+  <button id="pendingBtn" class="floating-pending" title="Ver tarefas sem check">Pendências</button>
+
+  <header class="topbar">
+    <h1>Painel de Rotinas</h1>
+    <div class="controls">
+      <button id="prevBtn">« Mês anterior</button>
+      <button id="todayBtn">Hoje</button>
+      <button id="nextBtn">Próximo mês »</button>
+
+      <label class="inline">
+        CONTROLAR (sexta):
+        <select id="controlarMode" title="Automático = sextas PAR; mude para ÍMPAR se quiser ver nelas">
+          <option value="auto">automático</option>
+          <option value="even">semanas PAR</option>
+          <option value="odd">semanas ÍMPAR</option>
+        </select>
+      </label>
+
+      <button id="setBaseBtn" title="Info sobre o modo automático">Definir sexta base</button>
+      <small id="baseInfo" class="inline"></small>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="calendar">
+      <h2 id="monthTitle"></h2>
+
+      <div class="weekday">
+        <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div>
+        <div>Qui</div><div>Sex</div><div>Sáb</div>
+      </div>
+
+      <div id="grid" class="days"></div>
+    </section>
+
+    <aside id="tasks">
+      <h3 id="dayTitle">Selecione um dia</h3>
+      <div id="taskList"></div>
+    </aside>
+  </main>
+
+  <!-- Modal de Pendências -->
+  <div id="pendingModal" class="modal hidden">
+    <div class="modal-backdrop" id="pendingBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Pendências (sem check)</h3>
+        <button id="closePending" class="ghost">✕</button>
+      </div>
+
+      <div class="modal-controls">
+        <label>Período:</label>
+        <button class="rangeBtn" data-range="7">Últimos 7 dias</button>
+        <button class="rangeBtn" data-range="month">Mês atual</button>
+        <button class="rangeBtn" data-range="30">Últimos 30 dias</button>
+        <small id="rangeInfo" class="inline"></small>
+      </div>
+
+      <div id="pendingList" class="pending-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
